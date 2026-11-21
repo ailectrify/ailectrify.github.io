@@ -17,6 +17,10 @@ Ailectrify bringt KI-Agenten und KI-Werkzeuge in die Arbeitsprozesse mittelstän
 
 ## Weitere Seiten
 - [Vorgehen](https://ailectrify.io/vorgehen/): Prozess vor Technik, Nachvollziehbar, Gemessen, Mit Ihren Mitarbeitenden.
+- [Agentic AI Dashboard](https://ailectrify.io/agentic-ai-dashboard/): Übersicht, was KI-Agenten tun, kosten und bringen – fünf Sichten (Geschäftsführung, Technik, Betrieb, Fachbereich, Agentic AI Trace). Werkzeug in Agenten-Projekten, kein eigenes Produkt.
 - [Referenzen](https://ailectrify.io/referenzen/): Habotec (Elektrohandwerk, ca. 180 Mitarbeitende), Universität zu Lübeck, WKS Segeberg, TH Lübeck.
 - [Über uns](https://ailectrify.io/ueber-uns/): Roman Spendler (Gründer und Geschäftsführer), Prof. Dr. Stefan Fischer und Prof. Dr. Horst Hellbrück (Co-Founder, wissenschaftlicher Beirat).
 - [Gespräch](https://ailectrify.io/gespraech/): 30-Minuten-Gespräch anfragen; Telefon +49 451 40608639; info@ailectrify.io
+
+## Insights
+- [Schatten-KI im Mittelstand: Zwei Sätze, die selten stimmen](https://ailectrify.io/insights/schatten-ki-im-mittelstand/): Warum „Wir haben KI eingeführt“ und „Bei uns ist KI nicht erlaubt“ selten stimmen; Zahlen von Bitkom und IW Köln (2026); vier Schritte statt Verbot.
