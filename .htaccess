@@ -1,0 +1,31 @@
+# ailectrify.io – Regeln für den Apache-Teil des Hostings (Checkdomain)
+# Stand: 22.11.2026
+#
+# Bei diesem Hosting liefert nginx vorhandene Seiten und Dateien selbst aus.
+# Diese Datei wirkt deshalb nur auf Adressen, die es nicht (mehr) gibt:
+# alte WordPress-Adressen, entfallene Inhalte und die Fehlerseite.
+# Die Weiterleitung von http auf https und von www auf ailectrify.io gehört
+# in die Einstellungen des Hostings, nicht in diese Datei.
+
+ErrorDocument 404 /404.html
+ErrorDocument 410 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Alte Adressen der früheren WordPress-Seite -> neue Seiten (dauerhaft, 301)
+RewriteRule ^unternehmen/?$ https://ailectrify.io/ueber-uns/ [R=301,L]
+RewriteRule ^(consulting|ki-plattform-aicando|partner-werden)/?$ https://ailectrify.io/leistungen/ [R=301,L]
+RewriteRule ^datenschutzerklaerung/?$ https://ailectrify.io/datenschutz/ [R=301,L]
+RewriteRule ^kontakt/?$ https://ailectrify.io/gespraech/ [R=301,L]
+RewriteRule ^blog/?$ https://ailectrify.io/insights/ [R=301,L]
+RewriteRule ^sitemap_index\.xml$ https://ailectrify.io/sitemap-index.xml [R=301,L]
+
+# Entfallene Inhalte -> 410 (dauerhaft entfernt)
+RewriteRule ^(startschuss-fuer-das-smart-region-eutin-lab|workshop-smart-region-ostholstein|interview-smart-region)/?$ - [G,L]
+RewriteRule ^(category|author|tag)/ - [G,L]
+RewriteRule ^(feed|comments/feed)/?$ - [G,L]
+RewriteRule ^wp-(admin|content|includes|json)(/|$) - [G,L]
+RewriteRule ^(wp-login|xmlrpc|wp-cron)\.php$ - [G,L]
+RewriteRule ^(page|post|category|author)-sitemap\.xml$ - [G,L]
+</IfModule>
