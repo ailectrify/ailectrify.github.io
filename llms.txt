@@ -1,8 +1,8 @@
 # Ailectrify GmbH
 
-> Agentic AI, die im Betrieb ankommt. KI-Agenten und KI-Begleitung für den Mittelstand in Schleswig-Holstein und Hamburg. Prozess vor Technik, gemessen statt versprochen. Ausgründung der Universität zu Lübeck, Sitz in Lübeck.
+> Agentic AI, die im Betrieb ankommt. KI-Agenten und KI-Begleitung für den Mittelstand im DACH-Raum. Prozess vor Technik, gemessen statt versprochen. Ausgründung der Universität zu Lübeck, Sitz in Lübeck.
 
-Ailectrify bringt KI-Agenten und KI-Werkzeuge in die Arbeitsprozesse mittelständischer Betriebe (50–500 Mitarbeitende) – nachvollziehbar (jeder Agent mit Identität, dokumentierten Rechten und Verantwortlichem), gemessen (Vorher-Schätzung, Nachher-Messung in Stunden) und mit den Mitarbeitenden (Lenkungskreis, Multiplikatoren).
+Ailectrify bringt KI-Agenten und KI-Werkzeuge in die Arbeitsprozesse mittelständischer Betriebe – nachvollziehbar (jeder Agent mit Identität, dokumentierten Rechten und Verantwortlichem), gemessen (Vorher-Schätzung, Nachher-Messung in Stunden) und mit den Mitarbeitenden (Lenkungskreis, Multiplikatoren).
 
 ## Leistungen
 - [KI-Standortbestimmung](https://ailectrify.io/leistungen/#standortbestimmung): Zwei Wochen; Inventar aller KI-Werkzeuge, drei priorisierte Prozesse mit Vorher-Schätzung, KI-Regel-Entwurf, Entscheidungsvorlage. Einstieg für die Geschäftsführung.
@@ -16,6 +16,7 @@ Ailectrify bringt KI-Agenten und KI-Werkzeuge in die Arbeitsprozesse mittelstän
 - Eine KI-Standortbestimmung ist eine zweiwöchige Bestandsaufnahme, welche KI-Werkzeuge genutzt werden, welche Prozesse Zeit kosten und was sich lohnt – mit Entscheidungsvorlage.
 
 ## Weitere Seiten
+- [KI-Agenten für Unternehmen](https://ailectrify.io/ki-agenten-fuer-unternehmen/): Ein Betrieb setzt seinen ersten KI-Agenten mit einem Prozess ein: sechs bis acht Wochen, ein Prozessverantwortlicher, eine Vorher-Schätzung und eine Nachher-Messung in Stunden, am Ende die Entscheidung weiterbetreiben, übergeben oder einstellen.
 - [Vorgehen](https://ailectrify.io/vorgehen/): Prozess vor Technik, Nachvollziehbar, Gemessen, Mit Ihren Mitarbeitenden.
 - [Agentic AI Dashboard](https://ailectrify.io/agentic-ai-dashboard/): Übersicht, was KI-Agenten tun, kosten und bringen – fünf Sichten (Geschäftsführung, Technik, Betrieb, Fachbereich, Agentic AI Trace). Werkzeug in Agenten-Projekten, kein eigenes Produkt.
 - [Referenzen](https://ailectrify.io/referenzen/): Habotec (Elektrohandwerk, ca. 180 Mitarbeitende), Universität zu Lübeck, WKS Segeberg, TH Lübeck.
