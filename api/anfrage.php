@@ -53,6 +53,21 @@ $header = [
 $ok = mail(MAIL_TO, '=?UTF-8?B?' . base64_encode($betreff) . '?=', $text, $header);
 if (!$ok) antwort(502, 'Mailversand fehlgeschlagen');
 
+// Eingangsbestätigung an den Absender (Roman, 20.12.2026). Bewusst ohne Angaben aus dem Formular,
+// damit das Formular keine fremden Texte an fremde Adressen verschicken kann.
+$bestText = "Guten Tag,\n\nvielen Dank für Ihre Anfrage über ailectrify.io. Sie ist bei uns angekommen. "
+    . "Roman Spendler meldet sich innerhalb von zwei Werktagen mit Terminvorschlägen für ein 30-minütiges Gespräch.\n\n"
+    . "Wenn Sie vorher etwas ergänzen möchten, antworten Sie einfach auf diese E-Mail.\n\n"
+    . "Viele Grüße\nAilectrify GmbH\nMaria-Goeppert-Straße 1 · 23562 Lübeck · +49 451 40608639\nhttps://ailectrify.io";
+$bestHeader = [
+    'From' => 'Ailectrify <' . MAIL_FROM . '>',
+    'Reply-To' => MAIL_TO,
+    'Content-Type' => 'text/plain; charset=UTF-8',
+    'Auto-Submitted' => 'auto-replied',
+    'X-Mailer' => 'ailectrify-anfrage',
+];
+@mail($a['email'], '=?UTF-8?B?' . base64_encode('Ihre Anfrage bei Ailectrify') . '?=', $bestText, $bestHeader);
+
 if (str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')) antwort(200, '', ['ok' => true]);
-header('Location: ' . ORIGIN . '/gespraech/?gesendet=1#anfrage', true, 303);
+header('Location: ' . ORIGIN . '/gespraech/?gesendet=1#danke', true, 303);
 exit;
