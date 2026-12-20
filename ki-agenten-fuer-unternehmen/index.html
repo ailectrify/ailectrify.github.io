@@ -2,13 +2,45 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Welchen Prozess nimmt man zuerst?","acceptedAnswer":{"@type":"Answer","text":"Den, der oft vorkommt, dessen Dauer Sie heute kennen und der ohne Tiefenintegration in ERP oder Fachsoftware auskommt. QM-Dokumentation, Wissensauskunft und Ausbildung sind typische Kandidaten. Entscheidend sind Häufigkeit, Zeit je Fall und digital vorliegende Unterlagen."}},{"@type":"Question","name":"Wie lange dauert es, bis ein KI-Agent in einem Prozess läuft?","acceptedAnswer":{"@type":"Answer","text":"Beim Agenten-Pilot sechs bis acht Wochen für einen Prozess. Darin enthalten sind Abgrenzung, Vorher-Schätzung, Bau, Test mit drei bis fünf Nutzerinnen und Nutzern, Sicherheitsreview und die Dokumentation für die Übergabe."}},{"@type":"Question","name":"Wann bricht man einen Agenten-Pilot ab?","acceptedAnswer":{"@type":"Answer","text":"Wenn die Nachher-Messung das vorab vereinbarte Exit-Kriterium nicht erreicht, oder wenn der Test zeigt, dass die nötigen Daten nicht sauber oder nicht freigegeben vorliegen. Einstellen ist eine der drei vorgesehenen Optionen, keine Ausnahme."}}]}</script>
 <style>.abschluss[data-astro-cid-vmixx4ze]{border-top:1px solid var(--tinte);padding-block:var(--s8)}.abschluss__inhalt[data-astro-cid-vmixx4ze]{grid-column:1 / -1;display:grid;gap:var(--s5);align-items:center;min-width:0}.abschluss__titel[data-astro-cid-vmixx4ze]{font-size:clamp(26px,1.6vw + 16px,36px);line-height:1.1}@media(min-width:900px){.abschluss__inhalt[data-astro-cid-vmixx4ze]{grid-column:span 10;grid-template-columns:7fr 3fr}.abschluss__cta[data-astro-cid-vmixx4ze]{display:flex;justify-content:flex-end}}
 /* Vertiefungsseite: eigene Stile, nutzen die Tokens der Website */
+::selection{background:var(--marke);color:var(--auf-marke)}
 .zurueck{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinte-2);text-decoration:none}
 .zurueck:hover{color:var(--marke)}
-.vertiefung h2{font-size:clamp(22px,1vw + 16px,28px);max-width:30ch}
-.vertiefung ul{display:grid;gap:var(--s2);max-width:var(--text)}
-.vertiefung .zeilen{max-width:var(--text)}
-.vertiefung .frage{display:grid;gap:var(--s2)}
-.vertiefung .frage p+p{margin-top:0;color:var(--tinte-2)}
+.vertiefung h2{font-size:clamp(26px,1.5vw + 17px,36px);letter-spacing:-.01em;max-width:34ch;margin-bottom:var(--s2)}
+.vertiefung h3{font-size:clamp(18px,.3vw + 17px,20px);font-weight:600;line-height:1.3;margin-top:var(--s5)}
+.vertiefung p,.vertiefung dd,.vertiefung li{text-wrap:pretty}
+.einstieg{font-size:clamp(18px,.6vw + 15px,21px);line-height:1.55;max-width:62ch}
+.kopf2{display:grid;gap:var(--s5)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s4);align-items:center}
+.merk{font-size:clamp(18px,.5vw + 16px,21px);line-height:1.45;font-weight:500;max-width:46ch}
+.reihen+.merk,.optionen+.merk{margin-top:var(--s5)}
+.ablauf{list-style:none;margin:0;padding:0;display:grid}
+.ablauf>li{position:relative;padding:0 0 var(--s5) var(--s5);border-left:1.5px solid var(--tinte-2)}
+.ablauf>li:last-child{padding-bottom:0;border-left-color:transparent}
+.ablauf>li::before{content:"";position:absolute;left:-6px;top:3px;width:10.5px;height:10.5px;border-radius:50%;background:var(--marke)}
+.ablauf>li.exit::before{left:-8.5px;top:0;width:16px;height:16px;box-sizing:border-box;background:var(--flaeche-2);border:1.5px solid var(--mensch)}
+.ablauf .phase{display:block;font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinte-2);line-height:1.4;margin-bottom:var(--s2)}
+.ablauf>li.exit .phase{color:var(--mensch)}
+.ablauf ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1);font-size:16px;line-height:1.4}
+@media(min-width:900px){.ablauf{grid-template-columns:repeat(5,minmax(0,1fr))}.ablauf>li{padding:var(--s5) var(--s5) 0 0;border-left:0;border-top:1.5px solid var(--tinte-2)}.ablauf>li:last-child{border-top-color:transparent}.ablauf>li::before{left:0;top:-6px}.ablauf>li.exit::before{left:0;top:-9px}}
+.reihen{margin:0;border-top:1px solid var(--tinte)}
+.reihen>div{display:grid;gap:var(--s1) var(--s5);padding-block:var(--s4);border-bottom:1px solid var(--linie)}
+.reihen dt{font-weight:600}
+.reihen dd{margin:0;color:var(--tinte-2)}
+@media(min-width:760px){.reihen>div{grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:baseline}}
+.vergleich{gap:var(--s6);margin-top:var(--s3)}
+.vergleich h3,.mitbild h3,.optionen h3,.frage h3{margin-top:0}
+.vergleich>div,.optionen>div,.frage{display:grid;gap:var(--s2);align-content:start}
+.mitbild{align-items:start;gap:var(--s6)}
+.bild .diagramm{max-width:420px}
+.optionen{display:grid;gap:var(--s5)}
+.optionen>div{border-top:1.5px solid var(--tinte);padding-top:var(--s4)}
+.optionen p,.frage p{color:var(--tinte-2)}
+@media(min-width:760px){.optionen{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.beispiel{background:var(--flaeche-2);border:1px solid var(--linie);border-radius:var(--radius-m);padding:var(--s5)}
+.fragen{margin:0;padding-left:1.5em;display:grid;gap:var(--s2);max-width:var(--text)}
+.fragen li{padding-left:var(--s2)}
+.fragen li::marker{font-family:var(--font-mono);font-size:13px;color:var(--marke)}
+.fragenliste,.vertiefung .nicht{max-width:var(--text)}
 </style>
 </head> <body> <a class="skip" href="#inhalt">Zum Inhalt springen</a> <header class="kopf" data-astro-cid-3ef6ksr2> <div class="wrap kopf__zeile" data-astro-cid-3ef6ksr2> <a href="/" class="kopf__logo" aria-label="Ailectrify – Startseite" data-astro-cid-3ef6ksr2><svg class="logo logo--horizontal" viewBox="524.5 880.1 1409.5 243.4" role="img" aria-label="Ailectrify" style="height:30px"> <g><g transform="translate(-659.894 303.454) scale(0.9583)">
 <path class="word" d="M 1509.167969 851.242188 L 1424.003906 824.777344 L 1338.832031 851.242188 L 1424.003906 749.613281 Z M 1509.167969 851.242188 "/>
@@ -30,151 +62,254 @@
 
 <article class="vertiefung">
 
-<!-- ===== Kopf: Titel und Antwortblock ===== -->
+<!-- ===== Kopf: Titel, Antwortblock, Handlung ===== -->
 <section class="abschnitt abschnitt--kopf">
   <div class="wrap raster">
     <div class="marke">01<br>Leistungen<br><b>Agenten-Pilot</b></div>
     <div class="inhalt stapel" style="gap:var(--s5)">
       <a class="zurueck" href="/leistungen/">← Alle Leistungen</a>
-      <h1 style="max-width:22ch">KI-Agenten für Unternehmen: ein Prozess, ein Pilot, eine Entscheidung</h1>
-      <p class="linie-oben">Ein Betrieb setzt seinen ersten KI-Agenten mit einem Prozess ein, nicht mit einer Plattform: sechs bis acht Wochen, ein Prozessverantwortlicher, ein vorher geschätztes und nachher gemessenes Zeitbudget. Jeder Agent bekommt eine eigene Identität, begrenzte Rechte und einen Verantwortlichen. Vor dem Start legen Sie fest, woran Erfolg gemessen wird und wann der Pilot endet. Am Ende steht eine Entscheidung: weiterbetreiben, übergeben oder einstellen.</p>
+      <h1 style="max-width:24ch">KI-Agenten für Unternehmen: ein Prozess, ein Pilot, eine Entscheidung</h1>
+      <div class="kopf2 linie-oben">
+        <p class="einstieg">Ein Betrieb setzt seinen ersten KI-Agenten mit einem Prozess ein, nicht mit einer Plattform: sechs bis acht Wochen, ein Prozessverantwortlicher, ein vorher geschätztes und nachher gemessenes Zeitbudget. Jeder Agent bekommt eine eigene Identität, begrenzte Rechte und einen Verantwortlichen. Vor dem Start legen Sie fest, woran Erfolg gemessen wird und wann der Pilot endet. Am Ende steht eine Entscheidung: weiterbetreiben, übergeben oder einstellen.</p>
+        <div class="knoepfe"><a class="btn btn--p" href="/gespraech/">Gespräch buchen</a><a class="btn btn--s" href="#ablauf">Zum Ablauf</a><span class="klein muted">Festpreis – wir nennen ihn im ersten Gespräch.</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===== Abschnitt: Marke links (Nummer + Stichwort), Text rechts ===== -->
-<section class="abschnitt abschnitt--stark">
+<!-- ===== Der Pilot auf einen Blick: Zeitleiste bis zum Exit ===== -->
+<section class="abschnitt abschnitt--band" id="ablauf">
   <div class="wrap raster">
-    <div class="marke">02<br>Aufgabe</div>
+    <div class="marke">02<br>Der Pilot</div>
+    <div class="inhalt stapel" style="gap:var(--s5)">
+      <p class="eyebrow">Sechs bis acht Wochen · ein Prozess</p>
+      <ol class="ablauf" aria-label="Ablauf des Agenten-Piloten">
+        <li><span class="phase">Vor dem Start</span><ul><li>Prozess abgrenzen</li><li>Exit-Kriterium festlegen</li></ul></li>
+        <li><span class="phase">Vor dem Bau</span><ul><li>Vorher-Schätzung in Stunden</li></ul></li>
+        <li><span class="phase">Bau und Test</span><ul><li>Bau</li><li>Sicherheitsreview</li><li>Test mit drei bis fünf Nutzerinnen und Nutzern</li></ul></li>
+        <li><span class="phase">Nachher</span><ul><li>Nachher-Messung in Stunden</li><li>Dokumentation für die Übergabe</li></ul></li>
+        <li class="exit"><span class="phase">Exit</span><ul><li>Sie entscheiden: weiterbetreiben, übergeben oder einstellen</li></ul></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt abschnitt--stark" id="aufgabe">
+  <div class="wrap raster">
+    <div class="marke">03<br>Aufgabe</div>
     <div class="inhalt stapel">
       <h2>Was der Agent übernimmt, was Sie freigeben</h2>
-      <p>Ein KI-Agent im Betrieb ist ein Programm, das eine Aufgabe in mehreren Schritten selbstständig erledigt, Werkzeuge wie E-Mail, Dateien oder Fachsoftware nutzt und Regeln befolgt, die ein Mensch festgelegt hat.</p>
-      <p>Der Unterschied zu einem Chatbot liegt im Ablauf. Ein Chatbot antwortet auf eine Frage. Ein Agent nimmt eine Aufgabe an, holt sich die nötigen Unterlagen, arbeitet die Schritte ab und legt ein Ergebnis vor, das ein Mensch prüft. Der Unterschied zu einer festen Automatisierung liegt in der Entscheidung. Eine Prozessautomatisierung folgt einem vorgegebenen Weg und bleibt stehen, wenn ein Fall anders liegt. Ein Agent kann innerhalb der Regeln wählen, welchen Schritt er als Nächstes geht. Genau deshalb muss er begrenzt sein.</p>
-      <p>Was Sie freigeben, bevor der Agent arbeitet:</p>
-      <ul>
-        <li><b>Der Prozess:</b> Startpunkt, Ende und die Beschreibung, was ein gutes Ergebnis ist.</li>
-        <li><b>Die Daten:</b> welche Ordner, Postfächer oder Register er lesen darf und welche nicht.</li>
-        <li><b>Die Schreibrechte:</b> ob er nur vorbereitet oder auch ablegt, versendet oder bucht.</li>
-        <li><b>Der letzte Schritt:</b> welche Ergebnisse ein Mensch freigibt, bevor sie den Betrieb verlassen.</li>
-      </ul>
+      <p class="merk">Ein KI-Agent im Betrieb ist ein Programm, das eine Aufgabe in mehreren Schritten selbstständig erledigt, Werkzeuge wie E-Mail, Dateien oder Fachsoftware nutzt und Regeln befolgt, die ein Mensch festgelegt hat.</p>
+      <div class="zwei vergleich">
+        <div>
+          <h3>Anders als ein Chatbot</h3>
+          <p>Der Unterschied zu einem Chatbot liegt im Ablauf. Ein Chatbot antwortet auf eine Frage. Ein Agent nimmt eine Aufgabe an, holt sich die nötigen Unterlagen, arbeitet die Schritte ab und legt ein Ergebnis vor, das ein Mensch prüft.</p>
+        </div>
+        <div>
+          <h3>Anders als eine feste Automatisierung</h3>
+          <p>Der Unterschied zu einer festen Automatisierung liegt in der Entscheidung. Eine Prozessautomatisierung folgt einem vorgegebenen Weg und bleibt stehen, wenn ein Fall anders liegt. Ein Agent kann innerhalb der Regeln wählen, welchen Schritt er als Nächstes geht. Genau deshalb muss er begrenzt sein.</p>
+        </div>
+      </div>
+      <h3>Was Sie freigeben, bevor der Agent arbeitet</h3>
+      <dl class="reihen">
+        <div><dt>Der Prozess</dt><dd>Startpunkt, Ende und die Beschreibung, was ein gutes Ergebnis ist.</dd></div>
+        <div><dt>Die Daten</dt><dd>welche Ordner, Postfächer oder Register er lesen darf und welche nicht.</dd></div>
+        <div><dt>Die Schreibrechte</dt><dd>ob er nur vorbereitet oder auch ablegt, versendet oder bucht.</dd></div>
+        <div><dt>Der letzte Schritt</dt><dd>welche Ergebnisse ein Mensch freigibt, bevor sie den Betrieb verlassen.</dd></div>
+      </dl>
       <p>Alles, was der Agent nicht freigegeben bekommt, kann er nicht tun. Deshalb steht am Anfang des Piloten die Freigabe und nicht der Funktionsumfang.</p>
     </div>
   </div>
 </section>
 
-<section class="abschnitt">
+<section class="abschnitt" id="abgrenzung">
   <div class="wrap raster">
-    <div class="marke">03<br>Abgrenzung</div>
+    <div class="marke">04<br>Abgrenzung</div>
     <div class="inhalt stapel">
       <h2>Ein Prozess, nicht fünf: so grenzen wir den Piloten ab</h2>
-      <p>Der Agenten-Pilot richtet sich an Betriebe aus der Begleitung mit einem klar abgegrenzten Prozess, den keine Fachsoftware abdeckt. Ein Pilot mit fünf Prozessen ist ein Projekt ohne Ende. Wir nehmen einen Prozess, der oft genug vorkommt, um messbar zu sein, und groß genug ist, um sechs bis acht Wochen zu rechtfertigen.</p>
+      <div class="zwei mitbild">
+        <div class="bild">
+          <svg class="diagramm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" role="img" aria-label="Fünf Prozesslinien. Eine ist ausgewählt und führt in den Piloten." font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11">
+<path d="M14 22 H300 M14 48 H300 M14 100 H300 M14 126 H300" fill="none" stroke="var(--tinte-2,#4C5D6C)" stroke-width="1" stroke-dasharray="2 4"/>
+<path d="M14 74 H300" fill="none" stroke="var(--marke,#0077B7)" stroke-width="1.5"/>
+<circle cx="90" cy="74" r="4.5" fill="var(--marke,#0077B7)"/>
+<circle cx="200" cy="74" r="4.5" fill="var(--marke,#0077B7)"/>
+<path d="M294 70 L300 74 L294 78" fill="none" stroke="var(--marke,#0077B7)" stroke-width="1.5"/>
+<rect x="320" y="58" width="86" height="32" rx="4" fill="var(--flaeche-3,#E6ECF1)" stroke="var(--marke,#0077B7)" stroke-width="1.5"/><text x="332" y="78" fill="var(--marke,#0077B7)" font-size="12">Pilot</text>
+<text x="14" y="146" fill="var(--tinte-2,#4C5D6C)" font-size="11" letter-spacing="0.9">EIN PROZESS VON FÜNF</text>
+</svg>
+        </div>
+        <div class="stapel">
+          <p>Der Agenten-Pilot richtet sich an Betriebe aus der Begleitung mit einem klar abgegrenzten Prozess, den keine Fachsoftware abdeckt. Ein Pilot mit fünf Prozessen ist ein Projekt ohne Ende.</p>
+          <p>Wir nehmen einen Prozess, der oft genug vorkommt, um messbar zu sein, und groß genug ist, um sechs bis acht Wochen zu rechtfertigen.</p>
+        </div>
+      </div>
+      <h3>Ihr Aufwand</h3>
       <p>Bei Ihnen liegt der Aufwand bei einem Prozessverantwortlichen mit etwa vier Stunden pro Woche, dazu Testnutzerinnen und Testnutzer sowie die Freigabe der nötigen Daten und Zugänge.</p>
+      <h3>Welche Prozesse sich eignen</h3>
       <p>Bewährt haben sich Prozesse, die Zeit kosten, für die es aber kein fertiges Werkzeug gibt:</p>
-      <ul>
-        <li><b>QM-Dokumentation:</b> Dokumente prüfen, Versionen nachziehen, Abweichungen nachhalten.</li>
-        <li><b>Wissensauskunft aus internen Unterlagen:</b> Anfragen, die heute durch mehrere Köpfe gehen.</li>
-        <li><b>Ausbildung:</b> Aufgaben und Prüfungsvorbereitung begleiten.</li>
-        <li><b>Angebotsvorbereitung außerhalb der Branchensoftware:</b> zusammenstellen, prüfen, formatieren.</li>
-      </ul>
-      <p>Bei einem Elektrohandwerksbetrieb mit rund 180 Mitarbeitenden ist aus dem Feld Ausbildung ein KI-Tutor für die Prüfungsvorbereitung der Auszubildenden entstanden. Den Fall lesen Sie unter <a href="/referenzen/#habotec">Habotec</a>.</p>
-      <p>Vier Fragen entscheiden, welcher Prozess zuerst dran ist: Wie oft kommt er vor? Wie lange dauert ein Fall heute? Liegen die Unterlagen digital und zugänglich vor? Kommt der Agent ohne Tiefenintegration in ERP oder Fachsoftware aus? Lautet die letzte Antwort Nein, ist es nicht der erste Pilot. Fehlt vor dieser Entscheidung überhaupt die Liste der Prozesse, beginnt der Weg bei der <a href="/leistungen/#standortbestimmung">KI-Standortbestimmung</a>.</p>
+      <dl class="reihen">
+        <div><dt>QM-Dokumentation</dt><dd>Dokumente prüfen, Versionen nachziehen, Abweichungen nachhalten.</dd></div>
+        <div><dt>Wissensauskunft aus internen Unterlagen</dt><dd>Anfragen, die heute durch mehrere Köpfe gehen.</dd></div>
+        <div><dt>Ausbildung</dt><dd>Aufgaben und Prüfungsvorbereitung begleiten.</dd></div>
+        <div><dt>Angebotsvorbereitung außerhalb der Branchensoftware</dt><dd>zusammenstellen, prüfen, formatieren.</dd></div>
+      </dl>
+      <p class="beispiel">Bei einem Elektrohandwerksbetrieb mit rund 180 Mitarbeitenden ist aus dem Feld Ausbildung ein KI-Tutor für die Prüfungsvorbereitung der Auszubildenden entstanden. Den Fall lesen Sie unter <a href="/referenzen/#habotec">Habotec</a>.</p>
+      <h3>Vier Fragen entscheiden, welcher Prozess zuerst dran ist</h3>
+      <ol class="fragen">
+        <li>Wie oft kommt er vor?</li>
+        <li>Wie lange dauert ein Fall heute?</li>
+        <li>Liegen die Unterlagen digital und zugänglich vor?</li>
+        <li>Kommt der Agent ohne Tiefenintegration in ERP oder Fachsoftware aus?</li>
+      </ol>
+      <p>Lautet die letzte Antwort Nein, ist es nicht der erste Pilot. Fehlt vor dieser Entscheidung überhaupt die Liste der Prozesse, beginnt der Weg bei der <a href="/leistungen/#standortbestimmung">KI-Standortbestimmung</a>.</p>
     </div>
   </div>
 </section>
 
-<section class="abschnitt">
+<section class="abschnitt" id="messung">
   <div class="wrap raster">
-    <div class="marke">04<br>Messung</div>
+    <div class="marke">05<br>Messung</div>
     <div class="inhalt stapel">
       <h2>Vorher-Schätzung und Nachher-Messung in Stunden</h2>
-      <p>Vor dem Bau schätzen wir, wie viel Zeit der Prozess heute kostet. Grundlage sind Zahlen aus Ihrem Betrieb, nicht aus Prospekten: Anzahl der Fälle pro Monat und Zeit je Fall, aufgenommen mit dem Prozessverantwortlichen. Was wir dabei schätzen müssen, steht im Bericht als Schätzung.</p>
-      <p>Für die QM-Dokumentation bei Habotec liegt eine solche Schätzung vor, und sie betrifft den erwarteten Effekt, nicht den heutigen Aufwand: Rund 80 QM-Dokumente sind mit KI-Unterstützung entstanden, nach Schätzung des Projektteams mit etwa 1,5 Stunden Zeitersparnis je Dokument, hochgerechnet rund 120 Stunden. Das ist eine <span class="tag">Schätzung</span>, keine Messung. Sie dient der Entscheidung, nicht dem Nachweis.</p>
-      <p>Nachher zählen wir dieselbe Größe erneut, mit denselben Testnutzerinnen und Nutzern und über denselben Zeitraum. Wo der Agent an das Agentic AI Dashboard angebunden ist, kommen seine Läufe und Kosten aus dem Dashboard dazu (<a href="/agentic-ai-dashboard/">Agentic AI Dashboard</a>). Aus beidem entsteht eine Gegenüberstellung in Stunden. Bleibt die Ersparnis aus, ist auch das ein Ergebnis des Piloten und ein Argument für die dritte Option.</p>
+      <div class="zwei mitbild">
+        <div class="bild">
+          <svg class="diagramm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 112" role="img" aria-label="Zwei Balken in Stunden: vorher geschätzt, nachher gemessen. Das Ergebnis der Messung ist offen." font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11">
+<text x="14" y="16" fill="var(--tinte-2,#4C5D6C)" font-size="11" letter-spacing="0.9">VORHER</text>
+<rect x="14" y="22" width="300" height="10" fill="var(--tinte-2,#4C5D6C)"/>
+<text x="324" y="31" fill="var(--tinte,#16232F)" font-size="12">geschätzt</text>
+<text x="14" y="60" fill="var(--tinte-2,#4C5D6C)" font-size="11" letter-spacing="0.9">NACHHER</text>
+<rect x="14.5" y="66.5" width="299" height="9" fill="none" stroke="var(--marke,#0077B7)" stroke-width="1" stroke-dasharray="3 3"/>
+<rect x="14" y="66" width="150" height="10" fill="var(--marke,#0077B7)"/>
+<text x="324" y="75" fill="var(--tinte,#16232F)" font-size="12">gemessen</text>
+<text x="14" y="104" fill="var(--tinte-2,#4C5D6C)" font-size="11">dieselbe Größe, in Stunden</text>
+</svg>
+        </div>
+        <div class="stapel">
+          <h3>Vorher: die Schätzung</h3>
+          <p>Vor dem Bau schätzen wir, wie viel Zeit der Prozess heute kostet. Grundlage sind Zahlen aus Ihrem Betrieb, nicht aus Prospekten: Anzahl der Fälle pro Monat und Zeit je Fall, aufgenommen mit dem Prozessverantwortlichen.</p>
+          <p>Was wir dabei schätzen müssen, steht im Bericht als Schätzung.</p>
+        </div>
+      </div>
+      <p class="beispiel">Für die QM-Dokumentation bei Habotec liegt eine solche Schätzung vor, und sie betrifft den erwarteten Effekt, nicht den heutigen Aufwand: Rund <b>80 QM-Dokumente</b> sind mit KI-Unterstützung entstanden, nach Schätzung des Projektteams mit etwa <b>1,5 Stunden</b> Zeitersparnis je Dokument, hochgerechnet rund <b>120 Stunden</b>. Das ist eine <span class="tag">Schätzung</span>, keine Messung. Sie dient der Entscheidung, nicht dem Nachweis.</p>
+      <h3>Nachher: die Messung</h3>
+      <p>Nachher zählen wir dieselbe Größe erneut, mit denselben Testnutzerinnen und Nutzern und über denselben Zeitraum. Wo der Agent an das Agentic AI Dashboard angebunden ist, kommen seine Läufe und Kosten aus dem Dashboard dazu (<a href="/agentic-ai-dashboard/">Agentic AI Dashboard</a>).</p>
+      <p>Aus beidem entsteht eine Gegenüberstellung in Stunden. Bleibt die Ersparnis aus, ist auch das ein Ergebnis des Piloten und ein Argument für die dritte Option.</p>
     </div>
   </div>
 </section>
 
-<section class="abschnitt">
+<section class="abschnitt" id="rechte">
   <div class="wrap raster">
-    <div class="marke">05<br>Rechte</div>
+    <div class="marke">06<br>Rechte</div>
     <div class="inhalt stapel">
       <h2>Identität, Rechte und Verantwortlicher je Agent</h2>
-      <p>Im Betrieb braucht jeder Agent eine eigene Identität, klar begrenzte Rechte und einen Verantwortlichen. Konkret heißt das:</p>
-      <ul>
-        <li><b>Eigene Identität:</b> ein eigener Account, kein geteiltes Konto, damit zuzuordnen ist, wer was getan hat.</li>
-        <li><b>Begrenzte Rechte:</b> nur die Ordner, Postfächer und Funktionen, die der Prozess braucht. Lese- und Schreibrechte getrennt vergeben.</li>
-        <li><b>Ein Verantwortlicher:</b> eine benannte Person im Fachbereich, die den Agenten fachlich führt, und eine Stelle in der IT, die die Rechte vergibt.</li>
-        <li><b>Ein Status:</b> Test oder Produktiv, offen geführt, damit aus einem Pilot nicht unbemerkt ein Dauerbetrieb wird.</li>
-      </ul>
-      <p>Diese vier Punkte gelten nicht nur für den neuen Agenten. Sie gelten für alles, was schon läuft; Werkzeuge sind oft in Gebrauch, bevor jemand sie kennt (<a href="/insights/schatten-ki-im-mittelstand/">Schatten-KI im Mittelstand</a>). Wie das für alle Werkzeuge und Agenten im Haus aussieht, hält der <a href="/leistungen/#inventar-check">Agenten-Inventar &amp; Berechtigungs-Check</a> fest. Wer vor dem Piloten wissen will, was im Betrieb schon arbeitet, beginnt dort.</p>
+      <div class="zwei mitbild">
+        <div class="bild">
+          <svg class="diagramm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 160" role="img" aria-label="Ein verantwortlicher Mensch, ein KI-Agent mit eigener Identität und ein dokumentiertes Leserecht auf das ERP. Der Agent läuft zuerst im Testsystem, bevor er ins Produktivsystem darf." font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11">
+<path d="M268 14 V126" fill="none" stroke="var(--linie,#D5DDE4)" stroke-width="1" stroke-dasharray="2 4"/>
+<circle cx="36" cy="66" r="16" fill="none" stroke="var(--mensch,#B4552D)" stroke-width="1.5"/>
+<path d="M52 66 H84" fill="none" stroke="var(--mensch,#B4552D)" stroke-width="1.5"/>
+<rect x="84" y="44" width="140" height="44" rx="4" fill="var(--flaeche-3,#E6ECF1)" stroke="var(--marke,#0077B7)" stroke-width="1.5"/><text x="94" y="70.0" fill="var(--marke,#0077B7)" font-size="12">Agent-02 QM-Doku</text>
+<path d="M224 66 H294" fill="none" stroke="var(--marke,#0077B7)" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M288 62 L294 66 L288 70" fill="none" stroke="var(--marke,#0077B7)" stroke-width="1.5"/><rect x="300" y="61" width="12" height="10" rx="1.5" fill="none" stroke="var(--marke,#0077B7)" stroke-width="1.5"/><path d="M302.5 61 V57.5 a3.5 3.5 0 0 1 7 0 V59" fill="none" stroke="var(--marke,#0077B7)" stroke-width="1.5"/>
+<text x="228" y="58" fill="var(--tinte-2,#4C5D6C)" font-size="11">liest</text>
+<rect x="328" y="38" width="78" height="56" fill="none" stroke="var(--tinte-2,#4C5D6C)" stroke-width="1.5"/><text x="338" y="54" fill="var(--tinte-2,#4C5D6C)" font-size="11">ERP</text>
+<text x="14" y="150" fill="var(--mensch,#B4552D)" font-size="11">Verantwortlich</text>
+<text x="260" y="150" fill="var(--tinte-2,#4C5D6C)" font-size="11" text-anchor="end">TEST</text>
+<text x="276" y="150" fill="var(--tinte-2,#4C5D6C)" font-size="11">PRODUKTIV</text>
+</svg>
+        </div>
+        <div class="stapel">
+          <p>Im Betrieb braucht jeder Agent eine eigene Identität, klar begrenzte Rechte und einen Verantwortlichen. Konkret heißt das:</p>
+        </div>
+      </div>
+      <dl class="reihen">
+        <div><dt>Eigene Identität</dt><dd>ein eigener Account, kein geteiltes Konto, damit zuzuordnen ist, wer was getan hat.</dd></div>
+        <div><dt>Begrenzte Rechte</dt><dd>nur die Ordner, Postfächer und Funktionen, die der Prozess braucht. Lese- und Schreibrechte getrennt vergeben.</dd></div>
+        <div><dt>Ein Verantwortlicher</dt><dd>eine benannte Person im Fachbereich, die den Agenten fachlich führt, und eine Stelle in der IT, die die Rechte vergibt.</dd></div>
+        <div><dt>Ein Status</dt><dd>Test oder Produktiv, offen geführt, damit aus einem Pilot nicht unbemerkt ein Dauerbetrieb wird.</dd></div>
+      </dl>
+      <h3>Das gilt auch für alles, was schon läuft</h3>
+      <p>Diese vier Punkte gelten nicht nur für den neuen Agenten. Sie gelten für alles, was schon läuft; Werkzeuge sind oft in Gebrauch, bevor jemand sie kennt (<a href="/insights/schatten-ki-im-mittelstand/">Schatten-KI im Mittelstand</a>).</p>
+      <p>Wie das für alle Werkzeuge und Agenten im Haus aussieht, hält der <a href="/leistungen/#inventar-check">Agenten-Inventar &amp; Berechtigungs-Check</a> fest. Wer vor dem Piloten wissen will, was im Betrieb schon arbeitet, beginnt dort.</p>
       <p>Für unsere eigenen Agenten zeigen wir das an einer eigenen Nextcloud mit Agenten-Identitäten, als Demonstrator, nicht als Produkt.</p>
     </div>
   </div>
 </section>
 
-<section class="abschnitt">
+<section class="abschnitt" id="technik">
   <div class="wrap raster">
-    <div class="marke">06<br>Technik</div>
+    <div class="marke">07<br>Technik</div>
     <div class="inhalt stapel">
       <h2>Woraus der Agent gebaut wird (Copilot Studio, n8n, Claude, Nextcloud, lokal)</h2>
       <p>Wir wählen den Stack nach Ihrer Systemlandschaft, nicht nach unserer Vorliebe. In Frage kommen:</p>
-      <ul>
-        <li><b>Copilot Studio</b>, wenn Ihre Arbeit in Microsoft 365 liegt.</li>
-        <li><b>n8n</b> für Abläufe, die zwischen Systemen vermitteln.</li>
-        <li><b>Agenten auf Basis von Claude</b> für Aufgaben, bei denen Sprache und Dokumente im Mittelpunkt stehen.</li>
-        <li><b>Nextcloud</b>, wenn Dateien und Wissen im eigenen Haus bleiben sollen.</li>
-        <li><b>Lokale Modelle auf eigener Hardware</b>, wenn Daten den Betrieb nicht verlassen dürfen.</li>
-      </ul>
-      <p>Unser erster Agenten-Pilot läuft bei einem Kunden lokal auf eigener Hardware, im Pilotbetrieb, nicht im Regelbetrieb. Wir sagen das so, weil es so ist. Die Wahl des Stacks ist kein Glaubenssatz: Sie folgt daraus, welche Daten der Agent lesen muss und wo diese Daten liegen. Bevor der Agent in den Test geht, sehen Architektur und Berechtigungen ein zweites Paar fachkundiger Augen aus dem Gründerteam (<a href="/ueber-uns/">Über uns</a>). Den Piloten führt Roman Spendler, Gründer und Geschäftsführer, selbst.</p>
+      <dl class="reihen">
+        <div><dt>Copilot Studio</dt><dd>wenn Ihre Arbeit in Microsoft 365 liegt.</dd></div>
+        <div><dt>n8n</dt><dd>für Abläufe, die zwischen Systemen vermitteln.</dd></div>
+        <div><dt>Agenten auf Basis von Claude</dt><dd>für Aufgaben, bei denen Sprache und Dokumente im Mittelpunkt stehen.</dd></div>
+        <div><dt>Nextcloud</dt><dd>wenn Dateien und Wissen im eigenen Haus bleiben sollen.</dd></div>
+        <div><dt>Lokale Modelle auf eigener Hardware</dt><dd>wenn Daten den Betrieb nicht verlassen dürfen.</dd></div>
+      </dl>
+      <p class="merk">Unser erster Agenten-Pilot läuft bei einem Kunden lokal auf eigener Hardware, im Pilotbetrieb, nicht im Regelbetrieb. Wir sagen das so, weil es so ist.</p>
+      <p>Die Wahl des Stacks ist kein Glaubenssatz: Sie folgt daraus, welche Daten der Agent lesen muss und wo diese Daten liegen.</p>
+      <h3>Wer prüft, wer führt</h3>
+      <p>Bevor der Agent in den Test geht, sehen Architektur und Berechtigungen ein zweites Paar fachkundiger Augen aus dem Gründerteam (<a href="/ueber-uns/">Über uns</a>). Den Piloten führt Roman Spendler, Gründer und Geschäftsführer, selbst.</p>
     </div>
   </div>
 </section>
 
-<section class="abschnitt">
+<section class="abschnitt abschnitt--stark" id="entscheidung">
   <div class="wrap raster">
-    <div class="marke">07<br>Entscheidung</div>
+    <div class="marke">08<br>Entscheidung</div>
     <div class="inhalt stapel">
       <h2>Was am Ende des Piloten entschieden wird</h2>
-      <p>Das Exit-Kriterium steht vor dem Start fest. Wir halten schriftlich fest, welche Zahl gemessen wird, welcher Wert erreicht werden muss und zu welchem Datum entschieden wird. Damit ist die Entscheidung am Ende keine Stimmung, sondern eine Rechnung.</p>
+      <p>Das Exit-Kriterium steht vor dem Start fest. Wir halten schriftlich fest, welche Zahl gemessen wird, welcher Wert erreicht werden muss und zu welchem Datum entschieden wird.</p>
+      <p>Damit ist die Entscheidung am Ende keine Stimmung, sondern eine Rechnung.</p>
       <p>Drei Optionen stehen zur Wahl:</p>
-      <ul>
-        <li><b>Weiterbetreiben:</b> Der Agent bleibt im Betrieb, die Betreuung läuft in der <a href="/leistungen/#begleitung">KI-Begleitung</a> weiter.</li>
-        <li><b>Übergeben:</b> Ihre IT übernimmt den Agenten mit der Dokumentation, die im Piloten entstanden ist.</li>
-        <li><b>Einstellen:</b> Der Agent geht außer Betrieb, das Gelernte bleibt im Haus.</li>
-      </ul>
-      <p>Sie entscheiden, nicht wir. Wir legen die Zahlen vor und sagen, welche Option wir empfehlen.</p>
+      <div class="optionen">
+        <div><h3>Weiterbetreiben</h3><p>Der Agent bleibt im Betrieb, die Betreuung läuft in der <a href="/leistungen/#begleitung">KI-Begleitung</a> weiter.</p></div>
+        <div><h3>Übergeben</h3><p>Ihre IT übernimmt den Agenten mit der Dokumentation, die im Piloten entstanden ist.</p></div>
+        <div><h3>Einstellen</h3><p>Der Agent geht außer Betrieb, das Gelernte bleibt im Haus.</p></div>
+      </div>
+      <p class="merk">Sie entscheiden, nicht wir. Wir legen die Zahlen vor und sagen, welche Option wir empfehlen.</p>
     </div>
   </div>
 </section>
 
-<section class="abschnitt">
+<section class="abschnitt" id="danach">
   <div class="wrap raster">
-    <div class="marke">08<br>Danach</div>
+    <div class="marke">09<br>Danach</div>
     <div class="inhalt stapel">
       <h2>Was nach dem Piloten kommt</h2>
-      <p>Jede der drei Optionen hat einen Anschluss. Beim Weiterbetreiben nimmt die KI-Begleitung den Agenten in den monatlichen Rhythmus mit Inventar, Management-Report und Lenkungskreis auf. Beim Übergeben bleibt in den ersten Wochen eine Ansprechstelle für Rückfragen. Beim Einstellen halten wir fest, was nicht funktioniert hat, damit der nächste Versuch nicht derselbe ist.</p>
-      <p>Ein zweiter Prozess kommt erst dran, wenn der erste entschieden ist. Alles andere führt zu fünf halben Piloten. Fördermöglichkeiten prüfen wir im Gespräch.</p>
-      <p><b>Nicht enthalten:</b> Keine Tiefenintegration ins ERP, kein zweiter Prozess, keine eigenen KI-Modelle, kein Betrieb mit Verfügbarkeitszusage. Lizenz- und API-Kosten tragen Sie. Lösungen, die nur auf Apple-Hardware laufen, setzen wir nur ein, wenn Sie diese Hardware haben.</p>
+      <p>Jede der drei Optionen hat einen Anschluss.</p>
+      <dl class="reihen">
+        <div><dt>Weiterbetreiben</dt><dd>Beim Weiterbetreiben nimmt die KI-Begleitung den Agenten in den monatlichen Rhythmus mit Inventar, Management-Report und Lenkungskreis auf.</dd></div>
+        <div><dt>Übergeben</dt><dd>Beim Übergeben bleibt in den ersten Wochen eine Ansprechstelle für Rückfragen.</dd></div>
+        <div><dt>Einstellen</dt><dd>Beim Einstellen halten wir fest, was nicht funktioniert hat, damit der nächste Versuch nicht derselbe ist.</dd></div>
+      </dl>
+      <p>Ein zweiter Prozess kommt erst dran, wenn der erste entschieden ist. Alles andere führt zu fünf halben Piloten.</p>
+      <p>Fördermöglichkeiten prüfen wir im Gespräch.</p>
+      <div class="nicht"><span class="eyebrow">Nicht enthalten</span><p>Keine Tiefenintegration ins ERP, kein zweiter Prozess, keine eigenen KI-Modelle, kein Betrieb mit Verfügbarkeitszusage. Lizenz- und API-Kosten tragen Sie. Lösungen, die nur auf Apple-Hardware laufen, setzen wir nur ein, wenn Sie diese Hardware haben.</p></div>
     </div>
   </div>
 </section>
 
-<section class="abschnitt">
+<section class="abschnitt" id="fragen">
   <div class="wrap raster">
-    <div class="marke">09<br>Fragen</div>
+    <div class="marke">10<br>Fragen</div>
     <div class="inhalt stapel">
       <h2>Häufige Fragen zu KI-Agenten im Unternehmen</h2>
-      <div class="zeilen">
+      <div class="zeilen fragenliste">
         <div class="frage">
-          <p><b>Welchen Prozess nimmt man zuerst?</b></p>
+          <h3>Welchen Prozess nimmt man zuerst?</h3>
           <p>Den, der oft vorkommt, dessen Dauer Sie heute kennen und der ohne Tiefenintegration in ERP oder Fachsoftware auskommt. QM-Dokumentation, Wissensauskunft und Ausbildung sind typische Kandidaten. Entscheidend sind Häufigkeit, Zeit je Fall und digital vorliegende Unterlagen.</p>
         </div>
         <div class="frage">
-          <p><b>Wie lange dauert es, bis ein KI-Agent in einem Prozess läuft?</b></p>
+          <h3>Wie lange dauert es, bis ein KI-Agent in einem Prozess läuft?</h3>
           <p>Beim Agenten-Pilot sechs bis acht Wochen für einen Prozess. Darin enthalten sind Abgrenzung, Vorher-Schätzung, Bau, Test mit drei bis fünf Nutzerinnen und Nutzern, Sicherheitsreview und die Dokumentation für die Übergabe.</p>
         </div>
         <div class="frage">
-          <p><b>Wann bricht man einen Agenten-Pilot ab?</b></p>
+          <h3>Wann bricht man einen Agenten-Pilot ab?</h3>
           <p>Wenn die Nachher-Messung das vorab vereinbarte Exit-Kriterium nicht erreicht, oder wenn der Test zeigt, dass die nötigen Daten nicht sauber oder nicht freigegeben vorliegen. Einstellen ist eine der drei vorgesehenen Optionen, keine Ausnahme.</p>
         </div>
       </div>
@@ -187,7 +322,7 @@
 <!-- ===== Abschluss: genau eine Handlungsoption ===== -->
 <section class="abschnitt abschnitt--stark abschluss" data-astro-cid-vmixx4ze>
   <div class="wrap raster" data-astro-cid-vmixx4ze>
-    <div class="marke" data-astro-cid-vmixx4ze>10<br data-astro-cid-vmixx4ze>Gespräch</div>
+    <div class="marke" data-astro-cid-vmixx4ze>11<br data-astro-cid-vmixx4ze>Gespräch</div>
     <div class="abschluss__inhalt" data-astro-cid-vmixx4ze>
       <div class="stapel" style="gap:var(--s3)" data-astro-cid-vmixx4ze>
         <h2 class="abschluss__titel" data-astro-cid-vmixx4ze>Nächster Schritt</h2>
@@ -215,4 +350,4 @@
 <path class="word" d="M 1721.933594 1065.433594 L 1721.933594 976.742188 L 1706.726562 976.742188 L 1706.726562 945.894531 L 1721.933594 945.894531 L 1721.933594 944.847656 C 1721.933594 936.574219 1723.269531 928.988281 1725.910156 922.296875 C 1728.542969 915.628906 1732.339844 909.871094 1737.195312 905.179688 C 1742.054688 900.488281 1747.988281 896.769531 1754.835938 894.128906 C 1761.417969 891.59375 1768.820312 890.257812 1776.855469 890.148438 L 1776.855469 921.007812 C 1769.347656 921.175781 1763.449219 923.226562 1759.320312 927.105469 C 1754.980469 931.175781 1752.78125 937.144531 1752.78125 944.847656 L 1752.78125 945.894531 L 1776.855469 945.894531 L 1776.855469 976.742188 L 1752.78125 976.742188 L 1752.78125 1065.433594 Z M 1721.933594 1065.433594 "/>
 <path class="word" d="M 1804.285156 1082.722656 C 1814.109375 1082.585938 1822.132812 1080.484375 1828.144531 1076.472656 C 1834.367188 1072.328125 1839.527344 1065.523438 1843.480469 1056.25 L 1851.957031 1036.292969 L 1825.472656 1036.292969 L 1787.082031 945.894531 L 1820.796875 945.894531 L 1855.699219 1027.855469 L 1890.34375 945.894531 L 1924.054688 945.894531 L 1873.738281 1064.300781 C 1866.414062 1081.601562 1857.070312 1094.28125 1845.972656 1101.984375 C 1835.113281 1109.523438 1821.09375 1113.421875 1804.285156 1113.578125 Z M 1804.285156 1082.722656 "/>
 <path class="mark" d="M 1119.054688 929.203125 C 1113.460938 929.203125 1108.804688 927.386719 1105.222656 923.804688 C 1101.644531 920.226562 1099.832031 915.574219 1099.832031 909.972656 C 1099.832031 904.375 1101.644531 899.722656 1105.222656 896.144531 C 1108.804688 892.566406 1113.460938 890.75 1119.054688 890.75 C 1124.652344 890.75 1129.308594 892.566406 1132.886719 896.144531 C 1136.46875 899.722656 1138.28125 904.375 1138.28125 909.972656 C 1138.28125 915.574219 1136.46875 920.226562 1132.886719 923.804688 C 1129.308594 927.386719 1124.652344 929.203125 1119.054688 929.203125 "/>
-<path class="word" d="M 1671.46875 929.203125 C 1665.875 929.203125 1661.21875 927.386719 1657.640625 923.804688 C 1654.058594 920.226562 1652.242188 915.570312 1652.242188 909.972656 C 1652.242188 904.378906 1654.058594 899.722656 1657.640625 896.144531 C 1661.21875 892.566406 1665.875 890.75 1671.46875 890.75 C 1677.066406 890.75 1681.71875 892.566406 1685.300781 896.144531 C 1688.882812 899.722656 1690.699219 904.378906 1690.699219 909.972656 C 1690.699219 915.570312 1688.882812 920.226562 1685.300781 923.804688 C 1681.71875 927.386719 1677.066406 929.203125 1671.46875 929.203125 "/></g>   </svg> </a></div> <p class="fuss__claim" data-astro-cid-sz7xmlte>Wir bringen KI aus der Lizenz in den Arbeitsalltag – für Betriebe mit 50 bis 500 Mitarbeitenden im Norden.</p> <address class="fuss__kontakt" data-astro-cid-sz7xmlte> <span data-astro-cid-sz7xmlte>Ailectrify GmbH · Maria-Goeppert-Straße 1 · 23562 Lübeck</span> <span data-astro-cid-sz7xmlte><a href="tel:+4945140608639" data-astro-cid-sz7xmlte>+49 451 40608639</a> · <a href="mailto:info@ailectrify.io" data-astro-cid-sz7xmlte>info@ailectrify.io</a></span> </address> <nav class="fuss__links" aria-label="Rechtliches und Profile" data-astro-cid-sz7xmlte> <a href="https://www.linkedin.com/company/68257816/" rel="noopener" target="_blank" data-astro-cid-sz7xmlte>LinkedIn</a> <a href="/impressum/" data-astro-cid-sz7xmlte>Impressum</a> <a href="/datenschutz/" data-astro-cid-sz7xmlte>Datenschutz</a> </nav> </div> </footer>  </body></html> 
+<path class="word" d="M 1671.46875 929.203125 C 1665.875 929.203125 1661.21875 927.386719 1657.640625 923.804688 C 1654.058594 920.226562 1652.242188 915.570312 1652.242188 909.972656 C 1652.242188 904.378906 1654.058594 899.722656 1657.640625 896.144531 C 1661.21875 892.566406 1665.875 890.75 1671.46875 890.75 C 1677.066406 890.75 1681.71875 892.566406 1685.300781 896.144531 C 1688.882812 899.722656 1690.699219 904.378906 1690.699219 909.972656 C 1690.699219 915.570312 1688.882812 920.226562 1685.300781 923.804688 C 1681.71875 927.386719 1677.066406 929.203125 1671.46875 929.203125 "/></g>   </svg> </a></div> <p class="fuss__claim" data-astro-cid-sz7xmlte>Wir bringen KI aus der Lizenz in den Arbeitsalltag.</p> <address class="fuss__kontakt" data-astro-cid-sz7xmlte> <span data-astro-cid-sz7xmlte>Ailectrify GmbH · Maria-Goeppert-Straße 1 · 23562 Lübeck</span> <span data-astro-cid-sz7xmlte><a href="tel:+4945140608639" data-astro-cid-sz7xmlte>+49 451 40608639</a> · <a href="mailto:info@ailectrify.io" data-astro-cid-sz7xmlte>info@ailectrify.io</a></span> </address> <nav class="fuss__links" aria-label="Rechtliches und Profile" data-astro-cid-sz7xmlte> <a href="https://www.linkedin.com/company/68257816/" rel="noopener" target="_blank" data-astro-cid-sz7xmlte>LinkedIn</a> <a href="/impressum/" data-astro-cid-sz7xmlte>Impressum</a> <a href="/datenschutz/" data-astro-cid-sz7xmlte>Datenschutz</a> </nav> </div> </footer>  </body></html> 
